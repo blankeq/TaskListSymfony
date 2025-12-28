@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Список задач</title>
+    <style>
+        .completed { text-decoration: line-through; color: #888; }
+        .task { margin: 10px 0; padding: 10px; border: 1px solid #ddd; }
+    </style>
+</head>
+<body>
+    <h1>Список задач</h1>
+    
+    <a href="{{ path('task_add') }}">➕ Добавить задачу</a>
+    
+    <div id="tasks">
+        {% for task in tasks %}
+            <div class="task {{ task.completed ? 'completed' : '' }}">
+                <strong>{{ task.title }}</strong>
+                
+                <form method="post" style="display: inline;" action="{{ path('task_toggle', {id: task.id}) }}">
+                    <button type="submit">
+                        {{ task.completed ? '❌ Отменить' : '✅ Выполнить' }}
+                    </button>
+                </form>
+                
+                <form method="post" style="display: inline;" action="{{ path('task_delete', {id: task.id}) }}">
+                    <button type="submit" onclick="return confirm('Удалить задачу?')">🗑️ Удалить</button>
+                </form>
+            </div>
+        {% endfor %}
+        
+        {% if tasks is empty %}
+            <p>Список пуст.</p>
+        {% endif %}
+    </div>
+</body>
+</html>
